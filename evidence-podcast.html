@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evidence II Podcast — Hypo Breakdown</title>
+
+<!-- PWA: iOS Safari install support -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Evidence II">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="description" content="California Evidence Code — Two Hypotheticals, Full RASH Analysis">
+
+<!-- PWA: iOS home screen icons (generated from SVG below) -->
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+
+<!-- PWA: Manifest -->
+<link rel="manifest" href="manifest.json">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=IBM+Plex+Mono:wght@300;400;600&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0a0a0a;--surface:#111;--card:#161616;--border:#252525;
+    --gold:#d4a843;--gold-dim:#9a7a30;--red:#c0392b;--green:#27ae60;--blue:#2980b9;
+    --text:#e8e2d4;--muted:#7a7570;
+    --mono:'IBM Plex Mono',monospace;--serif:'Source Serif 4',serif;--display:'Playfair Display',serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);color:var(--text);font-family:var(--serif);font-size:16px;line-height:1.75;}
+  .progress-wrap{position:sticky;top:0;z-index:100;height:3px;background:var(--border);}
+  .progress-bar{height:100%;background:linear-gradient(to right,var(--gold),#e8c06a);width:0%;transition:width .1s;}
+  .podcast-header{background:linear-gradient(135deg,#0d0d0d 0%,#1a1208 50%,#0d0d0d 100%);border-bottom:1px solid var(--gold-dim);padding:56px 32px 40px;text-align:center;position:relative;overflow:hidden;}
+  .podcast-header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(212,168,67,.08) 0%,transparent 70%);}
+  .podcast-label{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.25em;color:var(--gold);text-transform:uppercase;margin-bottom:16px;position:relative;}
+  .podcast-title{font-family:var(--display);font-size:clamp(26px,5vw,50px);font-weight:900;color:#fff;line-height:1.1;position:relative;margin-bottom:8px;}
+  .podcast-subtitle{font-family:var(--display);font-style:italic;font-size:clamp(13px,2.5vw,19px);color:var(--gold);position:relative;margin-bottom:24px;}
+  .podcast-meta{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.1em;position:relative;}
+  .badge-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px;position:relative;}
+  .badge{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.15em;padding:4px 12px;border-radius:2px;text-transform:uppercase;}
+  .badge-civil{background:rgba(41,128,185,.2);color:#5dade2;border:1px solid rgba(41,128,185,.4);}
+  .badge-criminal{background:rgba(192,57,43,.2);color:#e74c3c;border:1px solid rgba(192,57,43,.4);}
+  .badge-rash{background:rgba(212,168,67,.15);color:var(--gold);border:1px solid var(--gold-dim);}
+  .toc{background:var(--surface);border-bottom:1px solid var(--border);padding:20px 28px;max-width:860px;margin:0 auto;}
+  .toc-title{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:10px;}
+  .toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 28px;}
+  .toc-item{font-family:var(--mono);font-size:11px;color:var(--muted);text-decoration:none;transition:color .2s;}
+  .toc-item:hover{color:var(--gold);}
+  .toc-num{color:var(--gold-dim);margin-right:7px;}
+  .main{max-width:860px;margin:0 auto;padding:0 20px 80px;}
+  .episode{margin-top:44px;border-left:3px solid var(--gold);padding-left:22px;}
+  .episode-tag{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+  .episode-title{font-family:var(--display);font-size:clamp(20px,3.5vw,32px);font-weight:900;color:#fff;line-height:1.15;margin-bottom:6px;}
+  .episode-facts{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--blue);padding:14px 18px;margin:18px 0 28px;border-radius:2px;}
+  .facts-label{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.2em;color:#5dade2;text-transform:uppercase;margin-bottom:7px;}
+  .facts-text{font-size:14px;color:#ccc;line-height:1.7;font-style:italic;}
+  .q-label{display:flex;align-items:center;gap:12px;margin:28px 0 16px;}
+  .q-tag{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.15em;color:var(--gold);text-transform:uppercase;}
+  .q-title{font-family:var(--display);font-size:20px;font-weight:700;color:#fff;}
+  .rash-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0;}
+  .rash-pill{text-align:center;padding:10px 6px;border-radius:2px;font-family:var(--mono);font-size:11px;font-weight:600;}
+  .rash-r{background:rgba(39,174,96,.12);border:1px solid rgba(39,174,96,.35);color:#58d68d;}
+  .rash-a{background:rgba(41,128,185,.12);border:1px solid rgba(41,128,185,.35);color:#5dade2;}
+  .rash-s{background:rgba(230,126,34,.12);border:1px solid rgba(230,126,34,.35);color:#f0a500;}
+  .rash-h{background:rgba(192,57,43,.12);border:1px solid rgba(192,57,43,.35);color:#e74c3c;}
+  .rash-label{font-size:18px;font-weight:900;margin-bottom:2px;}
+  .rash-sub{font-size:9px;letter-spacing:.1em;opacity:.8;}
+  .seg{margin-bottom:10px;}
+  .seg-hd{display:flex;align-items:center;gap:12px;padding:11px 14px;background:var(--card);border:1px solid var(--border);border-radius:2px;cursor:pointer;transition:border-color .2s;}
+  .seg-hd:hover{border-color:var(--gold-dim);}
+  .seg-num{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--gold);min-width:52px;}
+  .seg-name{font-family:var(--display);font-size:17px;font-weight:700;color:#fff;flex:1;}
+  .seg-code{font-family:var(--mono);font-size:10px;color:var(--muted);}
+  .chevron{color:var(--gold-dim);font-size:11px;transition:transform .25s;}
+  .seg-body{overflow:hidden;max-height:0;opacity:0;transition:max-height .45s ease,opacity .3s;}
+  .seg-body.open{max-height:9999px;opacity:1;}
+  .rc{background:var(--card);border:1px solid var(--border);border-radius:2px;margin:12px 0;overflow:hidden;}
+  .rc-hd{display:flex;align-items:center;gap:10px;padding:9px 14px;background:rgba(212,168,67,.07);border-bottom:1px solid var(--border);}
+  .rc-sec{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--gold);min-width:66px;}
+  .rc-name{font-family:var(--mono);font-size:11px;color:var(--muted);}
+  .rc-body{padding:13px 15px;font-size:14px;line-height:1.7;color:#ccc;}
+  .rc-body strong{color:var(--text);}
+  .rc-body em{color:var(--gold);font-style:normal;font-family:var(--mono);font-size:12px;}
+  .analysis{padding:14px 18px;background:rgba(255,255,255,.02);border-left:2px solid var(--border);margin:10px 0;font-size:15px;line-height:1.8;}
+  .analysis strong{color:var(--gold);}
+  .verdict{display:flex;align-items:center;gap:10px;padding:12px 16px;margin:14px 0;border-radius:2px;font-family:var(--mono);font-size:12px;font-weight:600;}
+  .v-admit{background:rgba(39,174,96,.1);border:1px solid rgba(39,174,96,.4);color:#58d68d;}
+  .v-overrule{background:rgba(41,128,185,.1);border:1px solid rgba(41,128,185,.4);color:#5dade2;}
+  .vdot{width:7px;height:7px;border-radius:50%;}
+  .d-admit{background:#58d68d;}
+  .d-overrule{background:#5dade2;}
+  .trap{background:rgba(192,57,43,.08);border:1px solid rgba(192,57,43,.3);border-radius:2px;padding:11px 14px;margin:10px 0;font-size:13px;color:#f0b4b4;}
+  .trap-lbl{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.15em;color:#e74c3c;text-transform:uppercase;margin-bottom:4px;}
+  .memo{background:rgba(212,168,67,.06);border:1px solid rgba(212,168,67,.25);border-radius:2px;padding:11px 14px;margin:10px 0;font-size:13px;color:#f0dba0;font-family:var(--mono);}
+  .memo-lbl{font-size:10px;font-weight:600;letter-spacing:.15em;color:var(--gold);text-transform:uppercase;margin-bottom:4px;}
+  .els{list-style:none;margin:10px 0;counter-reset:el;}
+  .els li{counter-increment:el;display:flex;gap:10px;padding:8px 12px;background:rgba(255,255,255,.02);border-bottom:1px solid var(--border);font-size:14px;align-items:flex-start;}
+  .els li::before{content:counter(el);font-family:var(--mono);font-size:11px;font-weight:600;color:var(--gold);min-width:18px;padding-top:2px;}
+  .chk{color:#58d68d;font-size:12px;margin-left:auto;padding-top:2px;}
+  .tbl{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px;}
+  .tbl th{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--border);padding:7px 10px;text-align:left;}
+  .tbl td{padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.04);color:#ccc;vertical-align:top;}
+  .tbl tr:last-child td{border-bottom:none;}
+  .exc-stack{margin:10px 0;}
+  .exc-item{display:flex;gap:10px;padding:9px 12px;border-left:2px solid var(--gold-dim);background:rgba(255,255,255,.02);margin-bottom:4px;font-size:14px;}
+  .exc-num{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--gold);min-width:18px;padding-top:2px;}
+  .divider{height:1px;background:linear-gradient(to right,transparent,var(--gold-dim),transparent);margin:44px 0;}
+  .flash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:9px;margin-top:16px;}
+  @media(max-width:580px){.rash-row{grid-template-columns:repeat(2,1fr);}.toc-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<div class="progress-wrap"><div class="progress-bar" id="pbar"></div></div>
+
+<header class="podcast-header">
+  <div class="podcast-label">▶ Evidence II — Final Exam Podcast</div>
+  <h1 class="podcast-title">Two Hypotheticals.<br>Full California Evidence Code.</h1>
+  <div class="podcast-subtitle">RASH · §352 · Privilege · Hearsay Exceptions · Authentication · Dying Declarations</div>
+  <div class="podcast-meta">California Evidence Code · CEC §115 Burdens · RASH Framework</div>
+  <div class="badge-row">
+    <span class="badge badge-civil">Hypo 1 — Civil Wrongful Death</span>
+    <span class="badge badge-criminal">Hypo 2 — Criminal Threats</span>
+    <span class="badge badge-rash">Full RASH Analysis</span>
+  </div>
+</header>
+
+<div class="toc">
+  <div class="toc-title">Quick Index</div>
+  <div class="toc-grid">
+    <a href="#ph1" class="toc-item"><span class="toc-num">01</span>Photograph — RASH Full</a>
+    <a href="#qs2" class="toc-item"><span class="toc-num">02</span>Victor's Statement — §1242 Dying Declaration</a>
+    <a href="#s1240" class="toc-item"><span class="toc-num">03</span>Spontaneous / Contemporaneous §§1240–1241</a>
+    <a href="#s1250" class="toc-item"><span class="toc-num">04</span>State of Mind §§1250–1251</a>
+    <a href="#h1priv" class="toc-item"><span class="toc-num">05</span>Privilege §994 / Waiver §912 / Crime §956</a>
+    <a href="#h2main" class="toc-item"><span class="toc-num">06</span>Dave's Statement — Verbal Act</a>
+    <a href="#s1220" class="toc-item"><span class="toc-num">07</span>Party Admission §1220</a>
+    <a href="#h2352" class="toc-item"><span class="toc-num">08</span>§352 + Criminal Burden §115</a>
+  </div>
+</div>
+
+<main class="main">
+
+<!-- ==================================================================
+     EPISODE ONE — HYPO ONE
+================================================================== -->
+<div class="episode" id="hypo1">
+  <div class="episode-tag">Episode 01 · Civil Wrongful Death · CEC §115 Preponderance</div>
+  <h2 class="episode-title">Lisa v. Dan — The Pier Shooting</h2>
+  <div class="episode-facts">
+    <div class="facts-label">The Facts</div>
+    <div class="facts-text">Lisa sues Dan for wrongful death of her husband Victor. Victor was shot at a pier. Wanda, a retired nurse passing by, ran to Victor and held his hand. Victor wheezed: <em>"No it isn't… I'm not going to make it… Dan is the one who did this to me. He shot me. He was wearing a green baseball hat."</em> Victor died three minutes later. Wanda photographed the scene — showing Victor's body and a green baseball cap near his hand. Dan objects to both items.</div>
+  </div>
+
+  <!-- ======== Q1: PHOTOGRAPH ======== -->
+  <div id="ph1">
+    <div class="q-label">
+      <span class="q-tag">Question 01</span>
+      <span class="q-title">Is the Photograph Admissible?</span>
+    </div>
+
+    <div class="rash-row">
+      <div class="rash-pill rash-r"><div class="rash-label">R</div><div class="rash-sub">Relevance §210</div></div>
+      <div class="rash-pill rash-a"><div class="rash-label">A</div><div class="rash-sub">Auth §1400 +§702</div></div>
+      <div class="rash-pill rash-s"><div class="rash-label">S</div><div class="rash-sub">Sec.Evid §1520</div></div>
+      <div class="rash-pill rash-h"><div class="rash-label">H</div><div class="rash-sub">NOT Hearsay</div></div>
+    </div>
+
+    <!-- R -->
+    <div class="seg">
+      <div class="seg-hd" onclick="ts(this)">
+        <span class="seg-num">R — §210</span><span class="seg-name">Relevance</span><span class="seg-code">CEC §210</span><span class="chevron">▼</span>
+      </div>
+      <div class="seg-body">
+        <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 210</span><span class="rc-name">Relevant Evidence — Defined</span></div>
+        <div class="rc-body">Evidence is relevant if it has <strong>any tendency in reason</strong> to make the existence of any fact of <strong>consequence to the determination of the action</strong> more or less probable than it would be without the evidence. The threshold is deliberately low — <em>"any tendency"</em> is not a demanding standard. Relevant evidence is presumptively admissible unless another rule bars it.</div></div>
+        <div class="analysis"><strong>Application:</strong> The photograph does two evidentiary jobs. First, it confirms a shooting occurred on the pier — the foundational fact of a wrongful death action. Second, it shows a <strong>distinctive green baseball cap</strong> near Victor's hand. Victor's dying statement names Dan as the shooter wearing that exact cap. The photo physically corroborates that detail, making it more probable that the described person (Dan) was at the scene. Both facts are material to Lisa's claim. § 210 is satisfied with ease.</div>
+        <div class="verdict v-admit"><div class="vdot d-admit"></div>RELEVANT — § 210 Satisfied</div>
+      </div>
+    </div>
+
+    <!-- A -->
+    <div class="seg">
+      <div class="seg-hd" onclick="ts(this)">
+        <span class="seg-num">A — §1400</span><span class="seg-name">Authentication + Personal Knowledge</span><span class="seg-code">§§ 1400 · 702 · 800</span><span class="chevron">▼</span>
+      </div>
+      <div class="seg-body">
+        <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 1400</span><span class="rc-name">Authentication — Writing Must Be What It Claims</span></div>
+        <div class="rc-body">A writing is not admissible until authenticated — sufficient evidence that it is <strong>what the proponent claims it to be</strong>. Under § 403, the judge determines whether a <em>reasonable trier of fact</em> could find the foundational fact true. Photographs are "writings" under § 250 — any means of recording any form of communication or representation.</div></div>
+        <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 702</span><span class="rc-name">Personal Knowledge — Mandatory Foundation</span></div>
+        <div class="rc-body">A witness may not testify to any matter <strong>unless the witness has personal knowledge</strong> of the matter. This is the <em>mandatory prerequisite</em> underlying authentication. A witness authenticating a photograph must establish from personal knowledge that the photo accurately reflects what it purports to show. <strong>§ 702 is the foundation that § 1400 stands on</strong> — you cannot authenticate without personal knowledge first.</div></div>
+        <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 800</span><span class="rc-name">Lay Opinion — Aids Understanding</span></div>
+        <div class="rc-body">A lay witness may offer opinion testimony if it is (a) <strong>rationally based on the perception of the witness</strong> and (b) <strong>helpful to a clear understanding</strong> of the witness's testimony or the determination of a fact in issue. Wanda can opine that the photograph is a fair and accurate depiction of the scene — this is rationally grounded in her firsthand observation and helps the jury understand what the evidence shows.</div></div>
+        <div class="analysis"><strong>Application:</strong> Wanda took the photograph herself, seconds after Victor died. She testifies from personal knowledge (§ 702): she took the photo; it shows exactly what she observed; she has not altered it. This is first-party authentication — the strongest form available. No chain of custody gap because the photographer is the witness. § 800 authorizes her lay opinion that the photo is a fair and accurate depiction of the scene.</div>
+        <div class="verdict v-admit"><div class="vdot d-admit"></div>AUTHENTICATED — §§ 1400 + 702 + 800 Satisfied by Wanda's First-Hand Perception</div>
+      </div>
+    </div>
+
+    <!-- S -->
+    <div class="seg">
+      <div class="seg-hd" onclick="ts(this)">
+        <span class="seg-num">S — §1520</span><span class="seg-name">Secondary Evidence Rule</span><span class="seg-code">§§ 1520–1521</span><span class="chevron">▼</span>
+      </div>
+      <div class="seg-body">
+        <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 1520</span><span class="rc-name">Original Preferred</span></div>
+        <div class="rc-body">Content of a writing must be proved by an original. Under § 255, "original" for a digital photograph = the digital file on the device. Displaying from the smartphone = original. A printout = secondary evidence.</div></div>
+        <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 1521</span><span class="rc-name">When Secondary Evidence Is Admissible</span></div>
+        <div class="rc-body">Secondary evidence is admissible unless (a) a <strong>genuine dispute exists concerning a material term</strong> of the writing, or (b) admission would be <strong>unfair</strong> to the adverse party. Both conditions must be absent for exclusion to apply.</div></div>
+        <div class="analysis"><strong>Application:</strong> Display from Wanda's smartphone = original, no issue. If a print is used, it is secondary evidence — but no genuine dispute exists about the photo's content, and no unfairness arises. The rule's purpose is to prevent alteration; Wanda's testimony that the image is unaltered addresses this completely. No barrier.</div>
+        <div class="verdict v-admit"><div class="vdot d-admit"></div>NO BAR — §§ 1520–1521; Use Phone Original; Print Admissible Under § 1521</div>
+      </div>
+    </div>
+
+    <!-- H -->
+    <div class="seg">
+      <div class="seg-hd" onclick="ts(this)">
+        <span class="seg-num">H — §1200</span><span class="seg-name">Hearsay — Does It Even Apply to a Photo?</span><span class="seg-code">CEC § 1200</span><span class="chevron">▼</span>
+      </div>
+      <div class="seg-body">
+        <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 1200</span><span class="rc-name">Hearsay Defined</span></div>
+        <div class="rc-body">Hearsay is evidence of a <strong>statement</strong> made other than by a witness while testifying, offered to prove the truth of the matter asserted. A "statement" = oral or written <strong>verbal expression</strong>, or <strong>nonverbal conduct intended as a substitute</strong> for verbal expression.</div></div>
+        <div class="analysis"><strong>Application — The Classic Trap:</strong> A photograph is a mechanical/electronic recording of physical reality. The camera does not "assert" anything. Wanda did not communicate a message by taking the photo — her shutter captured an objective scene. No human declarant. No verbal expression. No intentional communicative substitute. The photograph falls <em>entirely outside</em> § 1200's definition of "statement." No hearsay exception is needed or required.</div>
+        <div class="trap"><div class="trap-lbl">⚠ Exam Trap — The Most Common Wrong Answer</div>Arguing a photo is hearsay is the single most common student error in Evidence exams. Defense may try to frame it as Wanda "asserting" something by taking the photo. Wrong. The hearsay rule requires a human making an intentional communicative act. Never reach an exception for a photograph — the rule does not apply.</div>
+        <div class="verdict v-admit"><div class="vdot d-admit"></div>NOT HEARSAY — Photograph Is Not a "Statement" Under § 1200</div>
+      </div>
+    </div>
+
+    <!-- 352 Photo -->
+    <div class="seg">
+      <div class="seg-hd" onclick="ts(this)">
+        <span class="seg-num">§ 352</span><span class="seg-name">Discretionary Exclusion + § 115 Burden</span><span class="seg-code">CEC §§ 352 · 115</span><span class="chevron">▼</span>
+      </div>
+      <div class="seg-body">
+        <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 352</span><span class="rc-name">Exclusion of Relevant Evidence</span></div>
+        <div class="rc-body">The court may exclude relevant evidence if its <strong>probative value is substantially outweighed</strong> by the probability that its admission will (a) necessitate undue consumption of time; (b) create substantial danger of <strong>undue prejudice</strong>; (c) confuse issues; or (d) mislead the jury. Note: the standard is <em>"substantially outweighed"</em> — a high bar. Mere prejudice is not "undue" prejudice. Relevant evidence is presumptively admissible.</div></div>
+        <table class="tbl">
+          <tr><th>Factor</th><th>Analysis</th><th>Result</th></tr>
+          <tr><td>Probative Value</td><td>High — corroborates the dying declaration; places a green cap at the scene matching the shooter's described appearance</td><td style="color:#58d68d">HIGH</td></tr>
+          <tr><td>Undue Prejudice</td><td>Moderate — shows a deceased body. But this is a wrongful death case; the jury already knows Victor died from a gunshot. The emotional impact is not "unfair" — it is inherent to the facts charged.</td><td style="color:#f0a500">NOT UNDUE</td></tr>
+          <tr><td>Confusion/Time</td><td>None — single photograph, clear depiction, minimal presentation time</td><td style="color:#58d68d">NONE</td></tr>
+          <tr><td><strong>Net Balance</strong></td><td colspan="2"><strong>Probative value not substantially outweighed. Photo admitted.</strong></td></tr>
+        </table>
+        <div class="memo"><div class="memo-lbl">⚖ Burden — CEC § 115</div>Civil action = preponderance of the evidence. Foundational admissibility facts determined by judge under § 403 using same standard. Wanda's direct testimony satisfies preponderance.</div>
+        <div class="verdict v-admit"><div class="vdot d-admit"></div>FINAL — PHOTOGRAPH IS ADMISSIBLE on all RASH grounds; § 352 does not bar</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== Q2: VICTOR'S STATEMENT ======== -->
+  <div id="qs2">
+    <div class="q-label" style="margin-top:32px;">
+      <span class="q-tag">Question 02</span>
+      <span class="q-title">Is Victor's Statement Admissible?</span>
+    </div>
+    <div class="episode-facts">
+      <div class="facts-label">The Statement</div>
+      <div class="facts-text">"No it isn't… I'm not going to make it… Dan is the one who did this to me. He shot me. He was wearing a green baseball hat."</div>
+    </div>
+
+    <!-- Hearsay Threshold -->
+    <div class="seg">
+      <div class="seg-hd" onclick="ts(this)">
+        <span class="seg-num">H — §1200</span><span class="seg-name">Hearsay Threshold — Statement + Purpose</span><span class="seg-code">CEC § 1200</span><span class="chevron">▼</span>
+      </div>
+      <div class="seg-body">
+        <div class="analysis"><strong>Analysis:</strong> Victor's statement was made on the pier — out of court. It is offered to prove the truth of the matter asserted: that Dan shot Victor. This is <strong>textbook hearsay</strong>. Victor is not testifying — he is dead. His words cannot be subjected to cross-examination at trial. The hearsay rule therefore applies, and an exception must be found or the statement is excluded. The analysis proceeds through multiple overlapping exceptions below.</div>
+        <div class="exc-stack">
+          <div class="exc-item"><span class="exc-num">①</span><span><strong>Primary:</strong> Dying Declaration — § 1242 (strongest; directly on point)</span></div>
+          <div class="exc-item"><span class="exc-num">②</span><span><strong>Alternative:</strong> Spontaneous Declaration — § 1240 (excited utterance analog)</span></div>
+          <div class="exc-item"><span class="exc-num">③</span><span><strong>Supporting:</strong> Contemporaneous Statement — § 1241 (partial application)</span></div>
+          <div class="exc-item"><span class="exc-num">④</span><span><strong>Supplemental:</strong> Then-Existing State of Mind — § 1250 (belief of impending death)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 240 Unavailability -->
+    <div class="seg">
+      <div class="seg-hd" onclick="ts(this)">
+        <span class="seg-num">§ 240</span><span class="seg-name">Unavailability of the Declarant</span><span class="seg-code">CEC § 240</span><span class="chevron">▼</span>
+      </div>
+      <div class="seg-body">
+        <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 240</span><span class="rc-name">Unavailable as a Witness — Defined</span></div>
+        <div class="rc-body">A declarant is "unavailable" if: (a) <strong>dead</strong>; (b) physically or mentally incapacitated; (c) exempt on privilege grounds; (d) disqualified from testifying; (e) absent despite reasonable efforts to procure attendance; (f) persists in refusing to testify despite court order. Unavailability is the gateway that justifies admitting prior out-of-court statements when live testimony is impossible.</div></div>
+        <div class="analysis"><strong>Application:</strong> Victor is dead. The very first prong of § 240 is satisfied with no further analysis. He cannot be called as a witness. He cannot be cross-examined. His death is simultaneously (1) the factual event underlying the wrongful death action, (2) the reason he is unavailable under § 240, and (3) the predicate for the dying declaration exception under § 1242. These concepts lock together: <em>death → unavailability → dying declaration → admissibility</em>. Know this chain.</div>
+        <div class="memo"><div class="memo-lbl">📌 Why This Matters</div>Several hearsay exceptions implicitly require unavailability. § 1242 dying declaration rests on the declarant being unavailable — their death is both the topic of the statement and the reason we need an exception to the hearsay rule. § 240 makes this explicit.</div>
+        <div class="verdict v-admit"><div class="vdot d-admit"></div>UNAVAILABLE — § 240(a): Victor Is Dead</div>
+      </div>
+    </div>
+
+    <!-- 1242 Dying Declaration -->
+    <div class="seg" id="s1242">
+      <div class="seg-hd" onclick="ts(this)">
+        <span class="seg-num">§ 1242</span><span class="seg-name">Dying Declaration — Primary Exception</span><span class="seg-code">CEC § 1242</span><span class="chevron">▼</span>
+      </div>
+      <div class="seg-body">
+        <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 1242</span><span class="rc-name">Dying Declaration</span></div>
+        <div class="rc-body">Evidence of a statement made by a <strong>dying person</strong> respecting the <strong>cause and circumstances of his death</strong> is not made inadmissible by the hearsay rule if the statement was made upon <strong>his own personal knowledge</strong> and under a <strong>sense of immediately impending death</strong>. Applies in <em>all California proceedings — civil and criminal</em> (broader than FRE 804(b)(2), which is limited to homicide prosecutions and civil actions).</div></div>
+        <div style="font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.15em;color:var(--gold);text-transform:uppercase;margin:14px 0 8px;">Element-by-Element</div>
+        <ul class="els">
+          <li><strong>① Dying Person</strong> — Victor died three minutes after making the statement. Wanda, a retired nurse, assessed he had only minutes to live based on the chest wound and profuse bleeding. Death followed exactly as predicted. The element is satisfied beyond any dispute. <span class="chk">✓</span></li>
+          <li><strong>② Cause and Circumstances of Death</strong> — "Dan is the one who did this to me. He shot me. He was wearing a green baseball hat." Every word addresses who caused the mortal wound (Dan), how (shooting), and the circumstances (green hat at the pier). This element is overwhelmingly satisfied. <span class="chk">✓</span></li>
+          <li><strong>③ Personal Knowledge — §702</strong> — Victor was the victim. He was present from the moment of impact. No one has more direct sensory perception of who shot him. § 702's personal knowledge requirement is satisfied at the highest possible level — the declarant experienced the event firsthand. <span class="chk">✓</span></li>
+          <li><strong>④ Sense of Immediately Impending Death</strong> — Victor said <em>"No it isn't… I'm not going to make it."</em> This is not an implied or inferred belief — it is a direct, express, verbal acknowledgment that death was moments away. The requirement is subjective sincerity, not objective accuracy. Victor's own words prove his belief conclusively. <span class="chk">✓</span></li>
+        </ul>
+        <div class="trap"><div class="trap-lbl">⚠ Defense Argument — Lack of Lucidity</div>Dan will argue Victor was in shock and therefore unreliable. This attacks <em>weight</em>, not <em>admissibility</em>. Once the four foundational elements are established by a preponderance (§ 115 civil standard), the statement is admitted. The jury weighs credibility. The foundational evidence here — express statement of impending death, nurse's clinical assessment, death in three minutes — is overwhelming. The argument fails at both the admissibility and weight levels.</div>
+        <div class="trap"><div class="trap-lbl">⚠ CEC § 1242 vs. FRE 804(b)(2) — Critical Distinction</div>Under FRE 804(b)(2), dying declarations are admissible only in <strong>homicide prosecutions and civil cases</strong>. Under CEC § 1242, they are admissible in <strong>all proceedings</strong> — all civil, all criminal, all hearings. This broader California rule is tested. Memorize the distinction.</div>
+        <div class="verdict v-admit"><div class="vdot d-admit"></div>§ 1242 FULLY SATISFIED — All Four Elements Met; Dying Declaration Exception Applies</div>
+      </div>
+    </div>
+
+    <!-- 1240 Spontaneous Declaration -->
+    <div class="seg" id="s1240">
+      <div class="seg-hd" onclick="ts(this)">
+        <span class="seg-num">§ 1240</span><span class="seg-name">Spontaneous Declaration — Alternative Exception</span><span class="seg-code">CEC §§ 1240 · 1241</span><span class="chevron">▼</span>
+      </div>
+      <div class="seg-body">
+        <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 1240</span><span class="rc-name">Spontaneous Declaration</span></div>
+        <div class="rc-body">Evidence of a statement is not made inadmissible by the hearsay rule if the statement: (a) <strong>purports to narrate, describe, or explain an act, condition, or event perceived by the declarant</strong>; and (b) was made <strong>spontaneously while the declarant was under the stress of excitement</strong> caused by such perception. The key inquiry: had the excitement <em>subsided</em> at the time of the statement?</div></div>
+        <ul class="els">
+          <li><strong>① Startling Occurrence</strong> — Being shot in the chest at close range. There is no more startling or traumatic event. Element met without argument. <span class="chk">✓</span></li>
+          <li><strong>② Made Under Stress of Excitement — Not Yet Subsided</strong> — Victor is actively dying on a wooden pier, bleeding from a chest wound, wheezing. His words — "I'm not going to make it" — reflect a person in the full grip of the triggering trauma. The excitement had not dissipated; it was at its maximum. <span class="chk">✓</span></li>
+          <li><strong>③ Narrates/Describes the Triggering Event</strong> — "Dan is the one who did this to me. He shot me." Direct narrative of the event causing the excitement. <span class="chk">✓</span></li>
+        </ul>
+        <div class="analysis"><strong>Timing:</strong> Wanda heard the shot, ran toward it, found Victor — a brief interval elapsed. Defense argues excitement subsided. Courts evaluate whether <em>the declarant was still under the stress</em> — not whether clock time passed. Victor is actively dying. The gap is seconds to low minutes. Excitement had not merely not subsided — it was escalating. § 1240 is satisfied independently of § 1242.</div>
+        <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 1241</span><span class="rc-name">Contemporaneous Statement — Partial Application</span></div>
+        <div class="rc-body">Evidence of a statement is not made inadmissible if made while the declarant was engaged in some act and accompanied or explained that act. Unlike § 1240, the statement must be made <em>during</em> the act. Victor was not speaking during the shooting — he spoke after. § 1241 applies at best to "I'm not going to make it" as a contemporaneous description of his ongoing act of dying. This is secondary support. § 1240 is the stronger hook and § 1242 is the primary vehicle.</div></div>
+        <div class="verdict v-admit"><div class="vdot d-admit"></div>§ 1240 SATISFIED — Independent Alternative Ground for Admission</div>
+      </div>
+    </div>
+
+    <!-- 1250 State of Mind -->
+    <div class="seg" id="s1250">
+      <div class="seg-hd" onclick="ts(this)">
+        <span class="seg-num">§ 1250</span><span class="seg-name">Then-Existing State of Mind / Physical Condition</span><span class="seg-code">CEC §§ 1250 · 1251</span><span class="chevron">▼</span>
+      </div>
+      <div class="seg-body">
+        <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 1250</span><span class="rc-name">Then-Existing Mental / Emotional / Physical State</span></div>
+        <div class="rc-body">Evidence of a statement of the declarant's <strong>then-existing state of mind, emotion, or physical sensation</strong> (including intent, plan, motive, mental feeling, pain, bodily health) is not inadmissible when: (a) offered to prove the declarant's state of mind, emotion, or physical sensation at that time <em>when it is itself in issue</em>; and (b) made <strong>in a natural manner</strong> and not under circumstances indicating <strong>a lack of trustworthiness</strong>.</div></div>
+        <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 1251</span><span class="rc-name">Previously Existing Mental / Physical State</span></div>
+        <div class="rc-body">Evidence of a statement of the declarant's <em>previously</em> existing state of mind, emotion, or physical sensation is not inadmissible if made in a <strong>natural manner</strong> and not under circumstances indicating <strong>a lack of trustworthiness</strong>, and the prior mental state is in issue in the action.</div></div>
+        <div class="analysis"><strong>Application:</strong> Victor's words — "I'm not going to make it" — express his then-existing belief in his own imminent death. This is his mental state (knowledge/belief) and physical sensation (dying from a chest wound). Under § 1250, this statement is offered to prove that Victor believed death was moments away — his state of mind is directly in issue because § 1242's fourth element <em>requires</em> a sense of impending death. The § 1250 statement proves that element. The statement was made naturally, lying on a pier in extremis, with no circumstances suggesting fabrication. Trustworthiness is high. §§ 1250 and 1242 reinforce each other: § 1250 establishes the mental state → § 1242 uses that mental state as a reliability guarantor for the dying declaration.</div>
+        <div class="trap"><div class="trap-lbl">⚠ Trustworthiness Requirement — §§ 1250 and 1251</div>Both sections require the statement was made without indicia of untrustworthiness. Victor had no motive to fabricate — he believed he was dying, had nothing to gain from a false accusation, and spoke to a stranger with no prior relationship. The circumstances demand and support high trustworthiness.</div>
+        <div class="verdict v-admit"><div class="vdot d-admit"></div>§ 1250 APPLICABLE — Proves "Sense of Impending Death" Element for § 1242; Independently Admissible</div>
+      </div>
+    </div>
+
+    <!-- Double Hearsay -->
+    <div class="seg">
+      <div class="seg-hd" onclick="ts(this)">
+        <span class="seg-num">§ 1201</span><span class="seg-name">Double / Multiple Hearsay — Any Issue?</span><span class="seg-code">CEC § 1201</span><span class="chevron">▼</span>
+      </div>
+      <div class="seg-body">
+        <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 1201</span><span class="rc-name">Multiple Hearsay Rule</span></div>
+        <div class="rc-body">A statement within a statement is not made inadmissible by the hearsay rule if <strong>each part of the combined statement</strong> independently conforms to an exception to the hearsay rule. Every layer must qualify. <em>Count the declarants — one per hearsay layer.</em></div></div>
+        <div class="analysis"><strong>Analysis:</strong> Victor's statement is single-layer hearsay — Victor spoke directly to Wanda, and Wanda testifies at trial to what she personally heard. One declarant. One out-of-court communication. § 1201 double hearsay does not arise. The issue would arise if, for example, a third person told Wanda what Victor said (Victor → Third Person → Wanda → Trial). In that chain, both layers need independent exceptions. Here, Wanda has direct first-hand perception. No double hearsay issue.</div>
+        <div class="trap"><div class="trap-lbl">⚠ When to Raise § 1201</div>Classic triggers: business record (first layer) recording what a customer told an employee (second layer). Medical record (first layer) recording patient's complaint (second layer — potentially § 1250 or § 1240). Eyewitness statement recorded in a police report. Always ask: how many people made statements outside of court?</div>
+        <div class="verdict v-admit"><div class="vdot d-admit"></div>§ 1201 NOT TRIGGERED — Single-Layer Hearsay; Wanda Has Direct First-Hand Perception</div>
+      </div>
+    </div>
+
+    <!-- 352 Victor -->
+    <div class="seg">
+      <div class="seg-hd" onclick="ts(this)">
+        <span class="seg-num">§ 352</span><span class="seg-name">Exclusion of Relevant Evidence</span><span class="seg-code">CEC §§ 352 · 115</span><span class="chevron">▼</span>
+      </div>
+      <div class="seg-body">
+        <table class="tbl">
+          <tr><th>Factor</th><th>Analysis</th><th>Result</th></tr>
+          <tr><td>Probative Value</td><td>Maximum — victim's direct eyewitness identification of his own killer; includes corroborating physical detail (green hat) confirmed by photograph</td><td style="color:#58d68d">MAXIMUM</td></tr>
+          <tr><td>Undue Prejudice</td><td>Powerful, but not "unfair." A dying man's last words naming his killer is emotionally compelling because it IS accurate and relevant — not because it is misleading. Prejudice that flows from probative force is not "undue" prejudice under § 352.</td><td style="color:#58d68d">NOT UNDUE</td></tr>
+          <tr><td>Confusion/Time</td><td>Zero confusion — the statement is brief, specific, direct. No inferential leap required.</td><td style="color:#58d68d">NONE</td></tr>
+          <tr><td><strong>Net Balance</strong></td><td colspan="2"><strong>§ 352 exclusion would be an abuse of discretion. Probative value overwhelmingly dominates.</strong></td></tr>
+        </table>
+        <div class="memo"><div class="memo-lbl">⚖ Civil Burden — CEC § 115</div>Preponderance standard for all elements and for foundational admissibility (§ 403). Judge determines admissibility; jury weighs credibility. All foundational facts are met by preponderance on these facts.</div>
+        <div class="verdict v-admit"><div class="vdot d-admit"></div>FINAL — VICTOR'S STATEMENT IS ADMISSIBLE under §§ 1242 (primary), 1240 (alternative), supported by §§ 240, 702, 1250, 1251</div>
+      </div>
+    </div>
+
+    <!-- Privilege -->
+    <div class="seg" id="h1priv">
+      <div class="seg-hd" onclick="ts(this)">
+        <span class="seg-num">PRIV</span><span class="seg-name">Privilege — Medical, § 912 Waiver, § 956 Crime/Fraud</span><span class="seg-code">§§ 994 · 912 · 956</span><span class="chevron">▼</span>
+      </div>
+      <div class="seg-body">
+        <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 994</span><span class="rc-name">Physician-Patient Privilege</span></div>
+        <div class="rc-body">A patient has a privilege to refuse to disclose, and to prevent another from disclosing, a <strong>confidential communication between patient and physician</strong> in a proceeding. Requires: (1) a <em>treating relationship</em>; (2) confidential communication; (3) made in the context of diagnosis or treatment.</div></div>
+        <div class="analysis"><strong>Application — No Privilege Arises:</strong> Wanda is a <em>retired nurse</em>. She was not Victor's treating physician or any healthcare provider in a professional capacity at this scene. She was a bystander who happened to have nursing background and held a dying man's hand. No treating relationship was formed. No confidential communication within a treatment relationship was made. The physician-patient privilege requires an actual treatment relationship — it does not extend to a stranger with medical training who witnesses a dying person's public statement. § 994 is not triggered.</div>
+        <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 912</span><span class="rc-name">Waiver of Privilege — Voluntary Disclosure</span></div>
+        <div class="rc-body">The privilege holder waives any privilege by <strong>voluntarily disclosing any significant part</strong> of the privileged matter, or by consenting to such disclosure. Waiver may be express or implied. Applies to: attorney-client (§ 954), physician-patient (§ 994), psychotherapist-patient (§ 1014), marital communications (§ 980), among others.</div></div>
+        <div class="analysis"><strong>§ 912 Application:</strong> Even if any privilege had somehow attached (it did not), Victor voluntarily made his statement aloud on an open public pier to a stranger. A public statement made in the presence of third parties, without any expectation of confidentiality, constitutes the paradigm case of waiver under § 912. No privilege survives voluntary public disclosure.</div>
+        <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 956</span><span class="rc-name">No Privilege — Crime or Fraud Exception</span></div>
+        <div class="rc-body">There is no attorney-client privilege if the lawyer's services were sought or obtained to <strong>enable or aid anyone to commit or plan to commit a crime or fraud</strong>. Covers <em>future and ongoing</em> crimes — not past crimes. A communication about a past crime remains privileged; a communication in furtherance of an ongoing scheme does not.</div></div>
+        <div class="analysis"><strong>§ 956 Note for Exam Completeness:</strong> Not directly at issue in this hypo — no attorney-client relationship is present. But if Dan consulted an attorney to plan how to cover up the shooting (ongoing obstruction of justice), those communications would fall under § 956 — no privilege attaches. The exception pierces the privilege entirely and is non-waivable by the party invoking it. Know the future/ongoing vs. past crime distinction cold — it is one of the most-tested privilege nuances.</div>
+        <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 1271</span><span class="rc-name">Business Records — Completeness Note</span></div>
+        <div class="rc-body">Business records are admissible if: (a) made in regular course of business; (b) at or near time of act; (c) by person with knowledge; (d) regular practice to make such a record; (e) custodian or qualified witness testifies; (f) no circumstances indicating untrustworthiness. Not triggered in this hypo — Wanda's photograph is a personal smartphone capture, not a business record. Know § 1271 triggers: medical records, police reports, company financial records, log entries. Double hearsay analysis (§ 1201) often appears with § 1271 where the record contains a third party's statement.</div></div>
+        <div class="verdict v-admit"><div class="vdot d-admit"></div>NO PRIVILEGE BAR — § 994 Not Triggered; § 912 Waived; § 956 Available for Future Crimes; § 1271 Not Applicable Here</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ==================================================================
+     EPISODE TWO — HYPO TWO
+================================================================== -->
+<div class="episode" id="h2main">
+  <div class="episode-tag">Episode 02 · Criminal Prosecution · CEC §115 Beyond Reasonable Doubt</div>
+  <h2 class="episode-title">People v. Dave — The Criminal Threat</h2>
+  <div class="episode-facts">
+    <div class="facts-label">The Facts</div>
+    <div class="facts-text">Dave is being evicted. Landlord Larry and his assistant Alice arrive to serve the notice. Dave becomes irate, steps into Larry's face and screams: <em>"If I see you on this property again, I'm going to put a bullet in your head and burn this building down with you inside it!"</em> Larry flees in fear and panic. At trial for Criminal Threats, the prosecution calls Alice to testify. Defense objects: <strong>"Hearsay! Dave's statement is an out-of-court assertion being offered to prove the truth of what Dave intended to do."</strong></div>
+  </div>
+
+  <div class="rash-row">
+    <div class="rash-pill rash-r"><div class="rash-label">R</div><div class="rash-sub">Relevance §210</div></div>
+    <div class="rash-pill rash-a"><div class="rash-label">A</div><div class="rash-sub">Auth + §702 + §800</div></div>
+    <div class="rash-pill rash-s"><div class="rash-label">S</div><div class="rash-sub">N/A — Oral Statement</div></div>
+    <div class="rash-pill rash-h"><div class="rash-label">H</div><div class="rash-sub">NOT Hearsay — Verbal Act</div></div>
+  </div>
+
+  <!-- R -->
+  <div class="seg" id="h2-r">
+    <div class="seg-hd" onclick="ts(this)">
+      <span class="seg-num">R — §210</span><span class="seg-name">Relevance</span><span class="seg-code">CEC § 210</span><span class="chevron">▼</span>
+    </div>
+    <div class="seg-body">
+      <div class="analysis">The crime of Criminal Threats requires: (1) willful threat to commit a crime resulting in death or great bodily injury; (2) gravity of purpose and immediate prospect of execution; (3) causing the victim sustained fear. Dave's words — threatening to shoot Larry in the head and burn the building — are directly probative of every element simultaneously. They constitute the threat itself, establish its gravity, and are the basis for Larry's fear. No evidence could be more relevant. § 210 satisfied.</div>
+      <div class="verdict v-admit"><div class="vdot d-admit"></div>RELEVANT — § 210 Satisfied on Every Element of the Offense</div>
+    </div>
+  </div>
+
+  <!-- A -->
+  <div class="seg">
+    <div class="seg-hd" onclick="ts(this)">
+      <span class="seg-num">A — §702</span><span class="seg-name">Foundation + Personal Knowledge + Lay Opinion</span><span class="seg-code">§§ 702 · 800</span><span class="chevron">▼</span>
+    </div>
+    <div class="seg-body">
+      <div class="analysis"><strong>§ 702 Personal Knowledge:</strong> Alice was physically present, standing next to Larry, when Dave stepped into Larry's face and screamed the statement directly. She perceived it with her own ears and eyes. Personal knowledge is unassailable — direct sensory perception is the gold standard of § 702 foundation. No chain of custody. No intermediary. Wanda heard it herself.</div>
+      <div class="analysis"><strong>§ 800 Lay Opinion:</strong> If Alice additionally testifies that Dave appeared enraged, threatening, or that his demeanor conveyed genuine menace — this is admissible lay opinion under § 800. It is rationally based on her direct perception and helpful to the jury's understanding of whether a reasonable person would have been placed in sustained fear. § 800 does not require expertise — only personal perception plus helpfulness.</div>
+      <div class="analysis"><strong>Authentication:</strong> For oral statements, § 1400's writing-focused authentication framework does not directly apply. Alice's firsthand testimony that she heard Dave make the statement, and identifies him as the speaker, is the authentication of the oral statement. Foundation is complete.</div>
+      <div class="verdict v-admit"><div class="vdot d-admit"></div>FOUNDATION COMPLETE — § 702 Personal Knowledge; § 800 Lay Opinion Available</div>
+    </div>
+  </div>
+
+  <!-- S -->
+  <div class="seg">
+    <div class="seg-hd" onclick="ts(this)">
+      <span class="seg-num">S — §1520</span><span class="seg-name">Secondary Evidence Rule — Not Applicable</span><span class="seg-code">§§ 1520–1521</span><span class="chevron">▼</span>
+    </div>
+    <div class="seg-body">
+      <div class="analysis">Dave's statement was oral. CEC §§ 1520–1521 apply to writings. No secondary evidence issue arises. However, note: if Dave had texted or messaged the threat, §§ 1520–1521 would apply. The text message would be the "original writing" and Alice's recollection of it would be secondary evidence requiring § 1521 analysis (no genuine material dispute, no unfairness).</div>
+      <div class="verdict v-admit"><div class="vdot d-admit"></div>N/A — Oral Statement; Secondary Evidence Rule Does Not Apply</div>
+    </div>
+  </div>
+
+  <!-- H — Central Issue -->
+  <div class="seg">
+    <div class="seg-hd" onclick="ts(this)">
+      <span class="seg-num">H — §1200</span><span class="seg-name">Hearsay — Analyzing the Defense Objection</span><span class="seg-code">CEC § 1200</span><span class="chevron">▼</span>
+    </div>
+    <div class="seg-body">
+      <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 1200</span><span class="rc-name">The Hearsay Rule — Truth of the Matter Asserted</span></div>
+      <div class="rc-body">Hearsay = out-of-court statement offered to prove the <strong>truth of the matter asserted</strong>. The word "truth" is everything. The question is not "was this said outside of court?" — obviously it was. The question is: <strong>for what purpose is the prosecution offering it?</strong> If the purpose is not to establish the truth of the statement's content, the hearsay rule does not apply.</div></div>
+      <div class="analysis"><strong>Defense Counsel's Analytical Error:</strong> Defense says the statement is "offered to prove the truth of what Dave intended to do." This fundamentally misidentifies the prosecution's purpose. The prosecution is not trying to prove that Dave <em>will actually</em> shoot Larry. The prosecution is proving that Dave <em>said these words</em> — because the act of saying them constitutes the crime of Criminal Threats. The defense conflates two entirely separate questions:<br><br>
+      • <strong>Truth-of-the-matter question (hearsay use):</strong> "Will Dave actually shoot Larry?" — NOT at issue.<br>
+      • <strong>Verbal act question (non-hearsay use):</strong> "Did Dave say these words?" — THIS is at issue.</div>
+    </div>
+  </div>
+
+  <!-- Verbal Act -->
+  <div class="seg" id="h2-verbal">
+    <div class="seg-hd" onclick="ts(this)">
+      <span class="seg-num">THEORY 1</span><span class="seg-name">Verbal Act — Legally Operative Language</span><span class="seg-code">Non-Hearsay Doctrine</span><span class="chevron">▼</span>
+    </div>
+    <div class="seg-body">
+      <div class="rc"><div class="rc-hd"><span class="rc-sec">DOCTRINE</span><span class="rc-name">Verbal Act / Independent Legal Significance</span></div>
+      <div class="rc-body">When the utterance of words itself constitutes the legal act in question, those words are not hearsay — they have <strong>independent legal significance</strong> apart from their truth or falsity. The <em>making</em> of the statement IS the fact to be proven, not the truth of its content. Classic examples: contract offer, acceptance, defamatory statement, ransom demand, fraudulent misrepresentation — and a <strong>criminal threat</strong>.</div></div>
+      <div class="analysis"><strong>Application:</strong> The crime of Criminal Threats does not require that Dave <em>would actually follow through</em>. The crime is complete when a threat is made with gravity of purpose that causes sustained fear. The prosecution offers these words not to establish that Dave will shoot Larry (truth of content) — but to establish that Dave <em>spoke them</em> (the verbal act). Once spoken with the required intent, those words ARE the criminal act. The hearsay rule has no domain here. This is an operative utterance constituting the legal event charged.</div>
+      <div style="font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.15em;color:#5dade2;text-transform:uppercase;margin:14px 0 8px;">THEORY 2 — Effect on the Listener (Independent Non-Hearsay)</div>
+      <div class="analysis">A statement offered to prove its <em>effect on the mental state of the listener</em> — not the truth of its content — is not hearsay. One element of Criminal Threats is that the victim was placed in <strong>sustained fear</strong>. The prosecution offers Dave's words to explain why Larry experienced fear — not to prove Dave would shoot him. The statement, heard by a reasonable person, would cause sustained fear. This is an independent non-truth purpose, separately taking the statement outside § 1200.</div>
+      <div class="trap"><div class="trap-lbl">⚠ The Defense Conflation — Say It Again</div>Defense argues truth of the matter. Prosecution argues verbal act + effect on listener. These are different legal theories operating in completely different analytical lanes. Courts should overrule the objection immediately. Defense counsel has argued against the wrong question.</div>
+      <div class="verdict v-overrule"><div class="vdot d-overrule"></div>NOT HEARSAY — Primary: Verbal Act (Words = The Crime); Alternative: Effect on Listener (Larry's Sustained Fear)</div>
+    </div>
+  </div>
+
+  <!-- 1220 Party Admission -->
+  <div class="seg" id="s1220">
+    <div class="seg-hd" onclick="ts(this)">
+      <span class="seg-num">§ 1220</span><span class="seg-name">Party Admission — Belt and Suspenders Exception</span><span class="seg-code">CEC § 1220</span><span class="chevron">▼</span>
+    </div>
+    <div class="seg-body">
+      <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 1220</span><span class="rc-name">Admission of Party</span></div>
+      <div class="rc-body">Evidence of a statement is not made inadmissible by the hearsay rule when offered against the declarant in an action to which he is a party. Requirements: (1) out-of-court statement; (2) made by a <strong>party to the action</strong>; (3) offered <strong>against that party</strong>. No requirement that the statement was against interest when made. No unavailability required. The broadest and most practically powerful hearsay exception available.</div></div>
+      <div class="analysis"><strong>Application:</strong> Dave is the defendant in a criminal prosecution. The statement was made by Dave. It is offered by the prosecution against Dave. All three elements of § 1220 are met with zero ambiguity. Even if the court somehow found the statement was hearsay (it is not, for the verbal act and effect-on-listener reasons above), § 1220 provides an independent, categorical exception requiring no additional showing.</div>
+      <div class="trap"><div class="trap-lbl">⚠ § 1220 vs. § 1230 — Critical Distinction</div>§ 1220 (Party Admission): offered against the declarant-party; no requirement the statement was against interest; no unavailability required. Applies only to parties. — § 1230 (Declaration Against Interest): declarant must be unavailable; statement must have been against declarant's interest when made; applies to non-parties and parties alike. On this hypo, § 1220 is correct — Dave is a party and the statement is offered against him. Know which tool applies and why.</div>
+      <div class="verdict v-admit"><div class="vdot d-admit"></div>§ 1220 SATISFIED — Party Admission; Independent Hearsay Exception Even If Needed</div>
+    </div>
+  </div>
+
+  <!-- 352 + 115 Criminal -->
+  <div class="seg" id="h2352">
+    <div class="seg-hd" onclick="ts(this)">
+      <span class="seg-num">§ 352</span><span class="seg-name">§ 352 Balancing + Criminal Burden § 115</span><span class="seg-code">CEC §§ 352 · 115</span><span class="chevron">▼</span>
+    </div>
+    <div class="seg-body">
+      <table class="tbl">
+        <tr><th>Factor</th><th>Analysis</th><th>Result</th></tr>
+        <tr><td>Probative Value</td><td>Absolute maximum — this statement is not evidence of the crime; it IS the crime. No prosecution exists without it.</td><td style="color:#58d68d">ABSOLUTE</td></tr>
+        <tr><td>Undue Prejudice</td><td>The statement is alarming — but its inflammatory nature IS its probative value. They are inseparable. Prejudice that flows from accurate, relevant evidence is not "undue" prejudice. § 352 bars unfair prejudice, not prejudice that flows naturally from the truth of relevant facts.</td><td style="color:#58d68d">NOT UNDUE</td></tr>
+        <tr><td>Confusion/Time</td><td>Zero confusion. Clear, direct statement. No extended presentation required.</td><td style="color:#58d68d">NONE</td></tr>
+        <tr><td><strong>Net Balance</strong></td><td colspan="2"><strong>§ 352 exclusion would be an abuse of discretion. This statement defines the case.</strong></td></tr>
+      </table>
+      <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 115</span><span class="rc-name">Burden of Proof — Civil vs. Criminal</span></div>
+      <div class="rc-body">
+        <strong>Civil (Hypo 1):</strong> Preponderance of the evidence for all elements and for foundational admissibility (§ 403).<br>
+        <strong>Criminal (Hypo 2):</strong> (a) <em>Admissibility foundations</em> — determined by judge under § 403 using <strong>preponderance</strong>. (b) <em>Elements of the offense</em> — determined by jury using <strong>beyond a reasonable doubt</strong>. Know who decides what. The judge decides admissibility by preponderance. The jury decides guilt by reasonable doubt. Alice's testimony satisfies the foundational preponderance standard. Whether the statement proves the elements beyond a reasonable doubt is for the jury.
+      </div></div>
+      <div class="verdict v-overrule"><div class="vdot d-overrule"></div>§ 352 DOES NOT BAR; Defense Objection Overruled; Statement Admitted</div>
+    </div>
+  </div>
+
+  <!-- 956 / 912 Hypo 2 -->
+  <div class="seg">
+    <div class="seg-hd" onclick="ts(this)">
+      <span class="seg-num">§ 956 / 912</span><span class="seg-name">Privilege Issues in a Criminal Context</span><span class="seg-code">§§ 912 · 956</span><span class="chevron">▼</span>
+    </div>
+    <div class="seg-body">
+      <div class="analysis"><strong>Are Privileges at Issue?</strong> No. Dave made the threat aloud in front of multiple witnesses in a semi-public setting during an eviction. No attorney-client, physician-patient, or marital communication privilege applies to words screamed at a landlord. However, two scenarios make privilege directly relevant for exam purposes in a criminal context:</div>
+      <div class="analysis"><strong>§ 912 Waiver Scenario:</strong> If Dave had initially made a statement to an attorney about the threat, and that attorney tried to assert privilege at trial — any subsequent voluntary disclosure by Dave (such as making the same threat in public) would constitute waiver of privilege under § 912. The voluntary disclosure principle: once the holder voluntarily discloses any significant part of a privileged communication, privilege is waived as to that subject matter in the proceeding.</div>
+      <div class="analysis"><strong>§ 956 Crime/Fraud Scenario:</strong> If Dave had consulted an attorney to ask how best to intimidate his landlord or evade criminal liability for threatening conduct — those communications are made in furtherance of an ongoing crime. Under § 956, no attorney-client privilege attaches to communications made to enable or aid the commission of a future crime. Note the critical limitation: § 956 does <em>not</em> strip privilege from communications about past crimes. If Dave says "I already threatened him," that past crime remains privileged. If Dave says "help me craft a threat that won't get me arrested," that is § 956 — no privilege exists.</div>
+      <div class="trap"><div class="trap-lbl">⚠ The Future/Ongoing vs. Past Crime Line</div>This is one of the most-tested privilege issues in Evidence. Past crime = privileged (attorney is your shield). Future/ongoing crime = no privilege (§ 956 exception). "I threatened him yesterday" → privileged. "Help me threaten him tomorrow without getting caught" → § 956, no privilege. The line can be subtle where past and ongoing conduct overlap — argue both sides if the facts are ambiguous.</div>
+      <div class="verdict v-overrule"><div class="vdot d-overrule"></div>No Privilege at Issue on These Facts; § 912 Waiver and § 956 Exception Available Where Applicable</div>
+    </div>
+  </div>
+
+  <!-- Final Double Hearsay Check -->
+  <div class="seg">
+    <div class="seg-hd" onclick="ts(this)">
+      <span class="seg-num">§ 1201</span><span class="seg-name">Double Hearsay Check</span><span class="seg-code">CEC § 1201</span><span class="chevron">▼</span>
+    </div>
+    <div class="seg-body">
+      <div class="analysis">Alice directly heard Dave make the statement. Single declarant, single out-of-court communication. § 1201 is not triggered. Note the hypothetical double-hearsay problem that would arise if Alice had not been present: if Larry later told Alice what Dave said ("Larry told me Dave threatened him"), then Layer 1 = Dave's statement (verbal act — not hearsay, or § 1220 party admission) and Layer 2 = Larry's report to Alice (possible § 1240 spontaneous declaration if made under excitement, or § 1250 state of mind to show Larry's fear). Each layer would need independent analysis. But on these facts, Alice was present and heard Dave directly. No issue.</div>
+      <div class="verdict v-overrule"><div class="vdot d-overrule"></div>FINAL RULING — Defense Objection OVERRULED. Statement admitted: (1) NOT hearsay — Verbal Act; (2) NOT hearsay — Effect on Listener; (3) Party Admission § 1220; survives §§ 352, 115.</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- MASTER FLASH CARD GRID -->
+<div>
+  <div style="font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:18px;">📚 Master Rule Index — Memorize These Cold</div>
+  <div class="flash-grid">
+    <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 210</span><span class="rc-name">Relevance</span></div><div class="rc-body" style="font-size:13px;">Any tendency in reason to prove or disprove any fact of consequence. Low threshold. Presumptively admissible.</div></div>
+    <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 352</span><span class="rc-name">Exclusion</span></div><div class="rc-body" style="font-size:13px;">Probative value <em>substantially outweighed</em> by undue prejudice, confusion, or time. High bar. Must be UNDUE — not merely damaging.</div></div>
+    <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 702</span><span class="rc-name">Personal Knowledge</span></div><div class="rc-body" style="font-size:13px;">Witness must have personal knowledge. Foundation for all testimony and authentication. Mandatory prerequisite — no perception = no testimony.</div></div>
+    <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 800</span><span class="rc-name">Lay Opinion</span></div><div class="rc-body" style="font-size:13px;">Rationally based on personal perception + helpful to understanding of testimony or fact in issue. No expertise required.</div></div>
+    <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 1200</span><span class="rc-name">Hearsay</span></div><div class="rc-body" style="font-size:13px;">Out-of-court statement offered for truth. "Statement" = verbal expression or nonverbal conduct intended as substitute. Photos = NOT statements.</div></div>
+    <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 1201</span><span class="rc-name">Double Hearsay</span></div><div class="rc-body" style="font-size:13px;">Each layer must independently satisfy a hearsay exception. Count the declarants — one per layer.</div></div>
+    <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 240</span><span class="rc-name">Unavailability</span></div><div class="rc-body" style="font-size:13px;">Dead; incapacitated; privileged; disqualified; absent despite efforts; refuses despite order. Gateway to certain exceptions.</div></div>
+    <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 1240</span><span class="rc-name">Spontaneous Declaration</span></div><div class="rc-body" style="font-size:13px;">Narrates act perceived by declarant; made spontaneously under stress of excitement. Key: has excitement subsided?</div></div>
+    <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 1241</span><span class="rc-name">Contemporaneous</span></div><div class="rc-body" style="font-size:13px;">Made while engaged in the act; accompanies or explains the act; immediate reaction. Narrower than § 1240 — must be during the act.</div></div>
+    <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 1242</span><span class="rc-name">Dying Declaration</span></div><div class="rc-body" style="font-size:13px;">Dying person; cause/circumstances of death; personal knowledge; sense of impending death. ALL CA proceedings (broader than FRE).</div></div>
+    <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 1250</span><span class="rc-name">Then-Existing State of Mind</span></div><div class="rc-body" style="font-size:13px;">Then-existing mental/emotional/physical state in issue; natural manner; no indicia of untrustworthiness.</div></div>
+    <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 1251</span><span class="rc-name">Prior State of Mind</span></div><div class="rc-body" style="font-size:13px;">Previously existing mental/physical state in issue; natural manner; trustworthy. Same filter as § 1250.</div></div>
+    <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 1220</span><span class="rc-name">Party Admission</span></div><div class="rc-body" style="font-size:13px;">Statement by party, offered against that party. No against-interest requirement. No unavailability required. Broadest exception in practice.</div></div>
+    <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 1271</span><span class="rc-name">Business Records</span></div><div class="rc-body" style="font-size:13px;">Regular course of business; at/near time of act; person with knowledge; regular practice; custodian testifies; trustworthy. Pair with § 1201 for double hearsay.</div></div>
+    <div class="rc"><div class="rc-hd"><span class="rc-sec">§§ 1400/1520</span><span class="rc-name">Auth + Secondary Evidence</span></div><div class="rc-body" style="font-size:13px;">§ 1400: writing = what it claims to be. § 1520: original preferred. § 1521: secondary admissible unless material dispute or unfairness.</div></div>
+    <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 994</span><span class="rc-name">Physician-Patient</span></div><div class="rc-body" style="font-size:13px;">Confidential communication between patient and treating physician. Requires actual treatment relationship. Not triggered by bystander with medical background.</div></div>
+    <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 912</span><span class="rc-name">Waiver of Privilege</span></div><div class="rc-body" style="font-size:13px;">Voluntary disclosure of any significant part of privileged matter = waiver. Express or implied. Applies to all privileges.</div></div>
+    <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 956</span><span class="rc-name">Crime/Fraud Exception</span></div><div class="rc-body" style="font-size:13px;">No attorney-client privilege if services sought to enable future/ongoing crime or fraud. Past crimes = still privileged. Future/ongoing = no privilege.</div></div>
+    <div class="rc"><div class="rc-hd"><span class="rc-sec">§ 115</span><span class="rc-name">Burden of Proof</span></div><div class="rc-body" style="font-size:13px;">Civil = preponderance. Criminal elements = beyond reasonable doubt. Admissibility foundation = preponderance (§ 403) in all cases. Know who decides what.</div></div>
+    <div class="rc"><div class="rc-hd"><span class="rc-sec">VERBAL ACT</span><span class="rc-name">Non-Hearsay Doctrine</span></div><div class="rc-body" style="font-size:13px;">Words with independent legal significance by virtue of being spoken — not offered for truth. Threats, contracts, defamatory statements, ransom demands. The words ARE the act.</div></div>
+  </div>
+</div>
+
+</main>
+
+<script>
+function ts(header){
+  const body=header.nextElementSibling;
+  const ch=header.querySelector('.chevron');
+  const open=body.classList.contains('open');
+  body.classList.toggle('open',!open);
+  ch.style.transform=open?'':'rotate(180deg)';
+}
+window.addEventListener('scroll',()=>{
+  const el=document.documentElement;
+  document.getElementById('pbar').style.width=(el.scrollTop/(el.scrollHeight-el.clientHeight)*100)+'%';
+});
+// Open first seg in each question group on load
+document.querySelectorAll('.seg-hd')[0]?.click();
+document.querySelectorAll('.seg-hd')[5]?.click();
+document.querySelectorAll('.seg-hd')[12]?.click();
+
+// PWA: Register service worker for offline use
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/evidence-podcast/sw.js')
+      .then(r => console.log('SW registered:', r.scope))
+      .catch(e => console.log('SW failed:', e));
+  });
+}
+</script>
+</body>
+</html>
